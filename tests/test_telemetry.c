@@ -20,7 +20,7 @@ int main(void) {
     expect_status("normal telemetry", 21, 42, MISSION_GO);
     expect_status("minimum oxygen", 19, 42, MISSION_GO);
     expect_status("maximum oxygen", 25, 42, MISSION_GO);
-    expect_status("oxygen above maximum", 26, 42, MISSION_GO);
+    expect_status("oxygen above maximum", 26, 42, MISSION_NO_GO);
     expect_status("oxygen is too low", 18, 42, MISSION_NO_GO);
     expect_status("oxygen is impossible", 120, 42, MISSION_NO_GO);
     expect_status("reactor is too hot", 21, 61, MISSION_NO_GO);
