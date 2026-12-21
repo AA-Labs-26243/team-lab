@@ -11,19 +11,22 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-    if (argc == 2 && strcmp(argv[1], "--help") == 0) {
+    if (argc == 2 && (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0)) {
         printf("Mission Control\n");
         printf("Usage: %s <oxygen-percent> <reactor-temp-c>\n", argv[0]);
         printf("Options:\n");
         printf("  --version    Show application version\n");
-        printf("  --help       Show help information\n");
+        printf("  -h, --help       Show help information\n");
         return 0;
     }
 
 
-    if (argc != 3 || strcmp(argv[1], "--version") == 0) {
+    if (argc != 3 || strcmp(argv[1], "--version") == 0 ||
+		     strcmp(argv[1], "--help") == 0 ||
+                     strcmp(argv[1], "-h") == 0) {
         fprintf(stderr, "Usage: %s <oxygen-percent> <reactor-temp-c>\n", argv[0]);
         fprintf(stderr, "       %s --version\n", argv[0]);
+        fprintf(stderr, "       %s -h or --help\n", argv[0]);
         return 2;
     }
 
