@@ -1,0 +1,4 @@
+build/
+site/
+artifacts/
+.DS_Store
