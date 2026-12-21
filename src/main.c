@@ -11,6 +11,12 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
+    if (argc != 3 || strcmp(argv[1], "--version") == 0) {
+        fprintf(stderr, "Usage: %s <oxygen-percent> <reactor-temp-c>\n", argv[0]);
+        fprintf(stderr, "       %s --version\n", argv[0]);
+        return 2;
+    }
+
     const int oxygen = atoi(argv[1]);
     const int temperature = atoi(argv[2]);
     const enum mission_status status = mission_status_for(oxygen, temperature);
